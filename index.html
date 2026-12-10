@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>dis 的游戏目录</title>
+<style>
+  :root{
+    --bg:#080d14; --panel:#0f1721; --line:#1b2836;
+    --ink:#d8e4ee; --dim:#7f93a6; --amber:#e0a54a; --ice:#79b0c9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 620px at 78% -8%, #16324a 0%, transparent 62%),
+      radial-gradient(760px 460px at 6% 108%, #14202e 0%, transparent 65%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    min-height:100vh; padding:38px 20px 60px;
+  }
+  .wrap{max-width:980px;margin:0 auto}
+  header{margin-bottom:34px}
+  .kicker{
+    font:600 12px/1 ui-monospace,Consolas,monospace;
+    letter-spacing:.28em; color:var(--ice); opacity:.75; margin-bottom:12px;
+  }
+  h1{
+    font-size:clamp(26px,5vw,38px); margin:0 0 10px; letter-spacing:.04em; font-weight:700;
+  }
+  .sub{color:var(--dim); font-size:14px; line-height:1.75}
+  .grid{
+    display:grid; gap:18px; margin-top:30px;
+    grid-template-columns:repeat(auto-fit,minmax(268px,1fr));
+  }
+  a.card{
+    display:block; position:relative; text-decoration:none; color:inherit;
+    background:linear-gradient(180deg,#101a25 0%, #0c141d 100%);
+    border:1px solid var(--line); border-radius:14px; padding:20px 20px 18px;
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    overflow:hidden;
+  }
+  a.card:hover{
+    transform:translateY(-3px); border-color:#2c4257;
+    box-shadow:0 14px 34px rgba(0,0,0,.42);
+  }
+  .thumb{
+    height:96px; border-radius:10px; margin-bottom:16px;
+    border:1px solid rgba(255,255,255,.05); position:relative; overflow:hidden;
+  }
+  .thumb.polar{background:
+    radial-gradient(120px 60px at 50% 92%, rgba(224,165,74,.55), transparent 70%),
+    linear-gradient(180deg,#0a1622 0%,#122436 62%,#1b3346 100%);}
+  .thumb.polar::before{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 50% 96%, #e8b96a 0 7px, transparent 8px),
+      radial-gradient(circle at 50% 96%, rgba(232,185,106,.30) 0 30px, transparent 32px);
+  }
+  .thumb.polar::after{
+    content:""; position:absolute; left:12%; right:12%; bottom:0; height:30px;
+    background:
+      linear-gradient(90deg, transparent 0 4%, #0e1a26 4% 10%, transparent 10% 14%,
+      #0e1a26 14% 24%, transparent 24% 30%, #0e1a26 30% 44%, transparent 44% 50%,
+      #0e1a26 50% 62%, transparent 62% 70%, #0e1a26 70% 82%, transparent 82% 88%,
+      #0e1a26 88% 96%, transparent 96%);
+  }
+  .thumb.merge{background:
+    radial-gradient(circle at 26% 62%, rgba(226,110,110,.42), transparent 46%),
+    radial-gradient(circle at 50% 40%, rgba(224,165,74,.40), transparent 48%),
+    radial-gradient(circle at 74% 66%, rgba(120,180,200,.38), transparent 46%),
+    linear-gradient(180deg,#0b1420,#132031);}
+  .thumb.merge::after{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 30% 58%, #d95f5f 0 9px, transparent 10px),
+      radial-gradient(circle at 50% 38%, #e0a54a 0 11px, transparent 12px),
+      radial-gradient(circle at 70% 60%, #79b0c9 0 9px, transparent 10px);
+  }
+  .thumb.deliver{background:
+    linear-gradient(180deg,#07101c 0%,#122438 58%,#1d3a4e 100%);}
+  .thumb.deliver::after{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 82% 22%, rgba(199,213,220,.85) 0 12px, transparent 13px),
+      radial-gradient(circle at 30% 66%, #c9895f 0 6px, transparent 7px),
+      radial-gradient(circle at 40% 68%, #b07c56 0 6px, transparent 7px),
+      linear-gradient(180deg, transparent 62%, #0d1a27 62%),
+      linear-gradient(90deg, transparent 62%, rgba(160,90,70,.55) 62% 66%, transparent 66%);
+  }
+  .card h2{font-size:19px; margin:0 0 6px; letter-spacing:.03em}
+  .card p{margin:0; color:var(--dim); font-size:13px; line-height:1.7; min-height:44px}
+  .meta{
+    display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;
+  }
+  .tag{
+    font:500 11px/1 ui-monospace,Consolas,monospace; letter-spacing:.06em;
+    color:#9fb6c8; border:1px solid #22364a; border-radius:999px; padding:5px 9px;
+  }
+  .tag.hot{color:var(--amber); border-color:#4a3a22}
+  .go{
+    margin-top:16px; display:flex; align-items:center; gap:6px;
+    color:var(--amber); font-size:13px; letter-spacing:.06em;
+  }
+  .go::after{content:"→"; transition:transform .18s ease}
+  a.card:hover .go::after{transform:translateX(4px)}
+  footer{
+    margin-top:44px; padding-top:18px; border-top:1px solid var(--line);
+    color:#5f7387; font:12px/1.8 ui-monospace,Consolas,monospace; letter-spacing:.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">DIS · GAMES</div>
+    <h1>三个小游戏</h1>
+    <div class="sub">都是单文件网页，点开就能玩，手机也行。存档各自留在本地。</div>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="https://3217432735.github.io/polar-night/">
+      <div class="thumb polar"></div>
+      <h2>极夜守火人</h2>
+      <p>守着篝火，怪物一波波从黑暗里来。武器自己打，你只管走位，撑到 10:00 打 Boss。</p>
+      <div class="meta"><span class="tag hot">生存</span><span class="tag">键鼠 / 触屏</span><span class="tag">最完整</span></div>
+      <div class="go">进入</div>
+    </a>
+
+    <a class="card" href="https://3217432735.github.io/xmas-merge/">
+      <div class="thumb merge"></div>
+      <h2>圣诞大合成</h2>
+      <p>把同类的雪人、礼物、铃铛合到一起，连中分数翻倍，看你能堆到多大。</p>
+      <div class="meta"><span class="tag">合成</span><span class="tag">休闲</span></div>
+      <div class="go">进入</div>
+    </a>
+
+    <a class="card" href="https://3217432735.github.io/station5-last-run/">
+      <div class="thumb deliver"></div>
+      <h2>圣诞夜送礼</h2>
+      <p>雪橇不会停，房子一栋栋飞过。点一下把礼物扔进烟囱，漏掉三户就收工。</p>
+      <div class="meta"><span class="tag">反应</span><span class="tag">单局 2 分钟</span></div>
+      <div class="go">进入</div>
+    </a>
+  </div>
+
+  <footer>ASYA · built for dis · 极夜 · 雪 · −19 °C</footer>
+</div>
+</body>
+</html>
